@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { Client } from './classes/Client.js';
+import { Client } from './core/Client.js';
 
 const token: string | undefined =
 	process.env.TESTING === '1'

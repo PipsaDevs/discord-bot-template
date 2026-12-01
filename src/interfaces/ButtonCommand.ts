@@ -1,5 +1,5 @@
 import type { ButtonInteraction } from 'discord.js';
-import type { Client } from '../classes/Client.js';
+import type { Client } from '../core/Client.js';
 import type { ButtonOPCodes } from '../enums/index.js';
 
 /**

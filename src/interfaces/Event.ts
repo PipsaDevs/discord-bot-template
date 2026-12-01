@@ -1,4 +1,4 @@
-import type { Client } from '../classes/Client.js';
+import type { Client } from '../core/Client.js';
 import type { Events } from 'discord.js';
 
 /**

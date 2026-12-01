@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { Client } from './classes/Client.js';
+import { Client } from './core/Client.js';
 import { Routes } from 'discord.js';
 import type { APIUser } from 'discord.js';
 

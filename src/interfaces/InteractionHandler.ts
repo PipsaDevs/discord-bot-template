@@ -1,5 +1,5 @@
 import type { Interaction, InteractionType } from 'discord.js';
-import type { Client } from '../classes/Client.js';
+import type { Client } from '../core/Client.js';
 
 /**
  * The handler for a specified type of interaction

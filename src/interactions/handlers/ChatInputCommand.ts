@@ -1,10 +1,13 @@
-import { InteractionType, type ChatInputCommandInteraction } from 'discord.js';
-import type { InteractionHandler } from '../../interfaces/index.js';
+import { InteractionType, type Interaction } from 'discord.js';
+import { InteractionHandler, type Client } from '../../core/index.js';
 import { CommandCategory } from '../../enums/index.js';
 
-const slashHandler: InteractionHandler<ChatInputCommandInteraction> = {
-	interactionType: InteractionType.ApplicationCommand,
-	async execute(interaction, client) {
+class ChatInputCommandHandler extends InteractionHandler {
+	readonly interactionType = InteractionType.ApplicationCommand;
+	async execute(interaction: Interaction, client: Client): Promise<void> {
+		if (!interaction.isChatInputCommand()) {
+			return;
+		}
 		const command = client.slashCommands.get(interaction.commandName);
 		if (!command) {
 			client.emit(
@@ -64,7 +67,7 @@ const slashHandler: InteractionHandler<ChatInputCommandInteraction> = {
 		}
 
 		await command.execute(interaction, client);
-	},
-};
+	}
+}
 
-export default slashHandler;
+export const handler = new ChatInputCommandHandler();

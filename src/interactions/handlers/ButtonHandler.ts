@@ -1,10 +1,10 @@
-import { type ButtonInteraction, InteractionType } from 'discord.js';
-import type { InteractionHandler } from '../../interfaces/index.js';
+import { InteractionType, type Interaction } from 'discord.js';
+import { InteractionHandler, type Client } from '../../core/index.js';
 import { ButtonOPCodes } from '../../enums/index.js';
 
-const buttonHandler: InteractionHandler<ButtonInteraction> = {
-	interactionType: InteractionType.MessageComponent,
-	async execute(interaction, client) {
+class ButtonHandler extends InteractionHandler {
+	readonly interactionType = InteractionType.MessageComponent;
+	async execute(interaction: Interaction, client: Client): Promise<void> {
 		if (!interaction.isButton()) {
 			return;
 		}
@@ -41,7 +41,7 @@ const buttonHandler: InteractionHandler<ButtonInteraction> = {
 			return;
 		}
 		await cmd.execute(interaction, client, ...args);
-	},
-};
+	}
+}
 
-export default buttonHandler;
+export const handler = new ButtonHandler();

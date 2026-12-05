@@ -1,14 +1,16 @@
 import {
+	type ChatInputCommandInteraction,
 	EmbedBuilder,
 	PermissionsBitField,
 	SlashCommandBuilder,
 	type APIEmbedField,
 } from 'discord.js';
-import type { SlashCommand } from '../../../interfaces/index.js';
+import { SlashCommand } from '../../SlashCommand.js';
 import { CommandCategory } from '../../../enums/index.js';
+import type { Client } from '../../../core/index.js';
 
-const hCmd: SlashCommand = {
-	data: new SlashCommandBuilder()
+class AyudaCommand extends SlashCommand {
+	data = new SlashCommandBuilder()
 		.setName('ayuda')
 		.setDescription(
 			'¡Obten una lista de comandos disponibles! (o información sobre un comando)',
@@ -18,9 +20,12 @@ const hCmd: SlashCommand = {
 				'Mira las especificaciones de algún comando en especifico',
 			);
 			return opt;
-		}),
-	category: CommandCategory.INFO,
-	async execute(interaction, client) {
+		});
+	category = CommandCategory.INFO;
+	async execute(
+		interaction: ChatInputCommandInteraction,
+		client: Client,
+	): Promise<void> {
 		const cmdStr = interaction.options.getString('comando');
 		const embed = new EmbedBuilder();
 		const fields: APIEmbedField[] = [];
@@ -93,7 +98,7 @@ const hCmd: SlashCommand = {
 		await interaction.reply({
 			embeds: [embed],
 		});
-	},
-};
+	}
+}
 
-export default hCmd;
+export const command = new AyudaCommand();

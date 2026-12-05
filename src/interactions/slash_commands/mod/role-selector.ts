@@ -5,12 +5,14 @@ import {
 	ActionRowBuilder,
 	ButtonBuilder,
 	SlashCommandBuilder,
+	type ChatInputCommandInteraction,
 } from 'discord.js';
 import { CommandCategory, ButtonOPCodes } from '../../../enums/index.js';
-import type { SlashCommand } from '../../../interfaces/index.js';
+import { SlashCommand } from '../../SlashCommand.js';
+import type { Client } from '../../../core/index.js';
 
-const rCmd: SlashCommand = {
-	data: new SlashCommandBuilder()
+class RoleSelCommand extends SlashCommand {
+	data = new SlashCommandBuilder()
 		.setName('selector-de-roles')
 		.setDescription(
 			'Genera un botón que permite a los usuarios del servidor añadirse/quitarse el rol.',
@@ -18,12 +20,15 @@ const rCmd: SlashCommand = {
 		.addRoleOption((opt) => {
 			opt.setName('rol').setDescription('El rol a dar').setRequired(true);
 			return opt;
-		}),
-	category: CommandCategory.MOD,
-	botPerms: [PermissionFlagsBits.ManageRoles],
-	userPerms: [PermissionFlagsBits.ManageRoles],
-	guildRequired: true,
-	async execute(interaction, client) {
+		});
+	category = CommandCategory.MOD;
+	botPerms = [PermissionFlagsBits.ManageRoles];
+	userPerms = [PermissionFlagsBits.ManageRoles];
+	guildRequired = true;
+	async execute(
+		interaction: ChatInputCommandInteraction,
+		client: Client,
+	): Promise<void> {
 		if (!(interaction.guild && interaction.member)) {
 			return;
 		}
@@ -59,7 +64,7 @@ const rCmd: SlashCommand = {
 				new ActionRowBuilder<ButtonBuilder>().addComponents(button),
 			],
 		});
-	},
-};
+	}
+}
 
-export default rCmd;
+export const command = new RoleSelCommand();

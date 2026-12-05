@@ -1,17 +1,19 @@
 import {
 	AttachmentBuilder,
+	type ChatInputCommandInteraction,
 	EmbedBuilder,
 	SlashCommandBuilder,
 } from 'discord.js';
-import type { SlashCommand } from '../../../interfaces/index.js';
+import { SlashCommand } from '../../SlashCommand.js';
 import { CommandCategory } from '../../../enums/index.js';
 import { toError, escape } from '../../../util/index.js';
 
 import { transpile } from 'typescript';
 import { inspect } from 'node:util';
+import type { Client } from '../../../core/index.js';
 
-const hCmd: SlashCommand = {
-	data: new SlashCommandBuilder()
+class EvalCommand extends SlashCommand {
+	data = new SlashCommandBuilder()
 		.setName('eval')
 		.setDescription('Evalua una expresión y devuelve el resultado.')
 		.addStringOption((opt) => {
@@ -46,9 +48,12 @@ const hCmd: SlashCommand = {
 				'La profundidad de la respuesta',
 			);
 			return opt;
-		}),
-	category: CommandCategory.DEV,
-	async execute(interaction, _client) {
+		});
+	category = CommandCategory.DEV;
+	async execute(
+		interaction: ChatInputCommandInteraction,
+		_client: Client,
+	): Promise<void> {
 		if (!_client.useEval) {
 			await interaction.reply(
 				'El comando no se ha habilitado en el cliente.',
@@ -156,7 +161,7 @@ const hCmd: SlashCommand = {
 			embeds: [embed],
 			files: cutFiles,
 		});
-	},
-};
+	}
+}
 
-export default hCmd;
+export const command = new EvalCommand();

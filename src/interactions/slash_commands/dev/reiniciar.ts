@@ -1,9 +1,13 @@
-import { SlashCommandBuilder } from 'discord.js';
-import type { SlashCommand } from '../../../interfaces/index.js';
+import {
+	type ChatInputCommandInteraction,
+	SlashCommandBuilder,
+} from 'discord.js';
+import { SlashCommand } from '../../SlashCommand.js';
 import { CommandCategory } from '../../../enums/index.js';
+import type { Client } from '../../../core/index.js';
 
-const rCmd: SlashCommand = {
-	data: new SlashCommandBuilder()
+class ReiniciarCommand extends SlashCommand {
+	data = new SlashCommandBuilder()
 		.setName('reiniciar-bot')
 		.setDescription('Reinicia el bot')
 		.addStringOption((opt) => {
@@ -21,9 +25,12 @@ const rCmd: SlashCommand = {
 				)
 				.setRequired(true);
 			return opt;
-		}),
-	category: CommandCategory.DEV,
-	async execute(interaction, client) {
+		});
+	category = CommandCategory.DEV;
+	async execute(
+		interaction: ChatInputCommandInteraction,
+		client: Client,
+	): Promise<void> {
 		await interaction.deferReply({
 			flags: ['Ephemeral'],
 		});
@@ -52,7 +59,7 @@ const rCmd: SlashCommand = {
 				process.exit(0);
 			}
 		}
-	},
-};
+	}
+}
 
-export default rCmd;
+export const command = new ReiniciarCommand();

@@ -12,7 +12,10 @@ class ClientReady extends Event<Events.ClientReady> {
 			'debug',
 			`Ready, logged in as ${client?.user?.tag ?? 'null'} at ${client.readyAt}`,
 		);
-		client.emit('debug', `Loaded ${client.slashCommands.size} commands`);
+		client.emit(
+			'debug',
+			`Loaded ${client.slashCommands.items.size} commands`,
+		);
 	}
 }
 

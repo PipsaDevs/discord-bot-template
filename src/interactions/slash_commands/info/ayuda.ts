@@ -39,7 +39,7 @@ class AyudaCommand extends SlashCommand {
 			for (const category in CommandCategory) {
 				const val =
 					CommandCategory[category as keyof typeof CommandCategory];
-				const cmds = client.slashCommands
+				const cmds = client.slashCommands.items
 					.filter((cmd) => cmd.category === val)
 					.map((c) => `\`${c.data.name}\``)
 					.join(', ');

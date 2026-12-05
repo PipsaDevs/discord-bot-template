@@ -1,11 +1,20 @@
-import type { SlashCommand } from '../../../interfaces/index.js';
-import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
+import { SlashCommand } from '../../SlashCommand.js';
+import {
+	SlashCommandBuilder,
+	EmbedBuilder,
+	type ChatInputCommandInteraction,
+} from 'discord.js';
 import { escape } from '../../../util/index.js';
 import { CommandCategory } from '../../../enums/index.js';
-const pCmd: SlashCommand = {
-	data: new SlashCommandBuilder().setName('ping').setDescription('Pong!'),
-	category: CommandCategory.INFO,
-	async execute(interaction, client) {
+import type { Client } from '../../../core/index.js';
+
+class PingCommand extends SlashCommand {
+	data = new SlashCommandBuilder().setName('ping').setDescription('Pong!');
+	category = CommandCategory.INFO;
+	async execute(
+		interaction: ChatInputCommandInteraction,
+		client: Client,
+	): Promise<void> {
 		const sum = Date.now() - interaction.createdTimestamp;
 		let wsStr: string = client.ws.ping.toString();
 		if (client.ws.ping > 0) {
@@ -30,7 +39,6 @@ const pCmd: SlashCommand = {
 		await interaction.reply({
 			embeds: [embed],
 		});
-	},
-};
-
-export default pCmd;
+	}
+}
+export const command = new PingCommand();

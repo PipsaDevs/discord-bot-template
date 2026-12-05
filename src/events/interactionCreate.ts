@@ -1,12 +1,11 @@
-import type { Event } from '../interfaces/index.js';
+import { Events, type Interaction } from 'discord.js';
+import { Event, type Client } from '../core/index.js';
 import { toError } from '../util/index.js';
-import { Events } from 'discord.js';
-import type { Interaction } from 'discord.js';
 
-const interactionCreate: Event<[Interaction]> = {
-	name: Events.InteractionCreate,
-	once: false,
-	async execute(interaction, client) {
+class InteractionCreate extends Event<Events.InteractionCreate> {
+	readonly name = Events.InteractionCreate;
+
+	async execute(interaction: Interaction, client: Client): Promise<void> {
 		const handler = client.interactionHandlers.get(interaction.type);
 		const isRepliable = interaction.isRepliable();
 		if (!handler) {
@@ -27,21 +26,18 @@ const interactionCreate: Event<[Interaction]> = {
 		try {
 			await handler.execute(interaction, client);
 		} catch (err) {
-			const parsed = toError(err);
-			client.emit('error', parsed);
+			client.emit('error', toError(err));
 			if (interaction.isRepliable()) {
+				const message =
+					'¡He tenido un error intentando ejecutar ese comando! Considera reportar este incidente a mi desarrollador.';
 				if (interaction.replied || interaction.deferred) {
-					await interaction.editReply(
-						'¡He tenido un error intentando ejecutar ese comando! Considera reportar este incidente a mi desarrollador.',
-					);
+					await interaction.editReply(message);
 				} else {
-					await interaction.reply(
-						'¡He tenido un error intentando ejecutar ese comando! Considera reportar este incidente a mi desarrollador.',
-					);
+					await interaction.reply(message);
 				}
 			}
 		}
-	},
-};
+	}
+}
 
-export default interactionCreate;
+export const event = new InteractionCreate();

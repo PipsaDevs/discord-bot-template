@@ -1,2 +1,3 @@
 export * from './Event.js';
 export * from './SlashCommand.js';
+export * from './ButtonCommand.js';

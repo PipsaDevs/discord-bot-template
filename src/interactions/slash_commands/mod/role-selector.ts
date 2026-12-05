@@ -8,7 +8,7 @@ import {
 	type ChatInputCommandInteraction,
 } from 'discord.js';
 import { CommandCategory, ButtonOPCodes } from '../../../enums/index.js';
-import { SlashCommand } from '../../SlashCommand.js';
+import { SlashCommand } from '../../../core/bases/SlashCommand.js';
 import type { Client } from '../../../core/index.js';
 
 class RoleSelCommand extends SlashCommand {

@@ -5,7 +5,7 @@ import {
 	SlashCommandBuilder,
 	type APIEmbedField,
 } from 'discord.js';
-import { SlashCommand } from '../../SlashCommand.js';
+import { SlashCommand } from '../../../core/bases/SlashCommand.js';
 import { CommandCategory } from '../../../enums/index.js';
 import type { Client } from '../../../core/index.js';
 

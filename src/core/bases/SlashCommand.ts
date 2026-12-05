@@ -5,8 +5,8 @@ import type {
 	ChatInputCommandInteraction,
 	PermissionResolvable,
 } from 'discord.js';
-import type { Client } from '../core/Client.js';
-import type { CommandCategory } from '../enums/index.js';
+import type { Client } from '../Client.js';
+import type { CommandCategory } from '../../enums/index.js';
 
 /**
  * Union type to define all possible slash commands data

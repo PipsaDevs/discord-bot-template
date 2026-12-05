@@ -1,4 +1,4 @@
-import { SlashCommand } from '../../SlashCommand.js';
+import { SlashCommand } from '../../../core/bases/SlashCommand.js';
 import {
 	SlashCommandBuilder,
 	EmbedBuilder,

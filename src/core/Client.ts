@@ -1,14 +1,15 @@
 import { LogType, type ButtonOPCodes } from '../enums/index.js';
-import { Log, BoundedQueue } from './index.js';
-import type {
+import { Log } from './Log.js';
+import { BoundedQueue } from './BoundedQueue.js';
+import { EventRegistry } from './EventRegistry.js';
+import { Registry } from './Registry.js';
+import {
 	SlashCommand,
-	InteractionHandler,
 	ButtonCommand,
-	Event,
-} from '../interfaces/index.js';
+	InteractionHandler,
+} from './bases/index.js';
 import * as djs from 'discord.js';
-import { scanDir } from '../util/index.js';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -19,12 +20,13 @@ const distRoot = path.resolve(__dirname, '..');
  */
 export class Client extends djs.Client {
 	logs: BoundedQueue<Log>;
-	interactionHandlers: djs.Collection<
+	readonly interactionHandlers: Registry<
 		djs.InteractionType,
 		InteractionHandler
 	>;
-	slashCommands: djs.Collection<string, SlashCommand>;
-	buttonCommands: djs.Collection<ButtonOPCodes, ButtonCommand>;
+	readonly slashCommands: Registry<string, SlashCommand>;
+	readonly buttonCommands: Registry<ButtonOPCodes, ButtonCommand>;
+	readonly events: EventRegistry;
 	developers: string[];
 	useEval: boolean;
 	/**
@@ -51,11 +53,27 @@ export class Client extends djs.Client {
 		this.logs = new BoundedQueue<Log>(logCapacity);
 		this.token = token;
 		this.rest = new djs.REST({ version: '10' }).setToken(this.token);
-		this.interactionHandlers = new djs.Collection();
-		this.slashCommands = new djs.Collection();
-		this.buttonCommands = new djs.Collection();
+		this.interactionHandlers = new Registry(
+			path.join(distRoot, 'interactions/handlers'),
+			InteractionHandler,
+			(handler) => handler.interactionType,
+			'handler',
+		);
+		this.slashCommands = new Registry(
+			path.join(distRoot, 'interactions/slash_commands'),
+			SlashCommand,
+			(cmd) => cmd.data.name,
+			'command',
+		);
+		this.buttonCommands = new Registry(
+			path.join(distRoot, 'interactions/button_commands'),
+			ButtonCommand,
+			(btn) => btn.opcode,
+			'command',
+		);
 		this.developers = developers ?? [];
 		this.useEval = useEval ?? false;
+		this.events = new EventRegistry(path.join(distRoot, 'events'), this);
 	}
 
 	/**
@@ -82,58 +100,13 @@ export class Client extends djs.Client {
 	}
 
 	/**
-	 * Load to a collection all files of a folder which have a default exported
-	 * @param dirName The directory (assuming)
-	 * @param collection The collection which will be used to store the elements
-	 * @param keySelector Function to determine the key of the value
-	 */
-	private async loadToCollection<K, V>(
-		dirName: string,
-		collection: djs.Collection<K, V>,
-		keySelector: (item: V) => K,
-	): Promise<void> {
-		const files = await scanDir(path.join(distRoot, dirName));
-		for (const fpath of files) {
-			const mod = await import(pathToFileURL(fpath).href);
-			const def: V = mod.default as V;
-			collection.set(keySelector(def), def);
-		}
-	}
-
-	/**
-	 * Loads all collections, those are: Slash commands, handlers, button commands and events
+	 * Loads all registries, those are: Slash commands, handlers, button commands and events
 	 */
 	async loadAll(): Promise<void> {
-		await this.loadToCollection(
-			'interactions/slash_commands',
-			this.slashCommands,
-			(cmd) => cmd.data.name,
-		);
-		await this.loadToCollection(
-			'interactions/handlers',
-			this.interactionHandlers,
-			(handler) => handler.interactionType,
-		);
-		await this.loadToCollection(
-			'interactions/button_commands',
-			this.buttonCommands,
-			(cmd) => cmd.opcode,
-		);
-		const eventsDir = path.join(distRoot, 'events');
-		const events = await scanDir(eventsDir);
-		for (const entry of events) {
-			const mod = await import(pathToFileURL(entry).href);
-			const event: Event = mod.default;
-			if (event.once) {
-				this.once(event.name.toString(), async (...args: unknown[]) => {
-					await event.execute(...args, this);
-				});
-			} else {
-				this.on(event.name.toString(), async (...args: unknown[]) => {
-					await event.execute(...args, this);
-				});
-			}
-		}
+		await this.slashCommands.load();
+		await this.interactionHandlers.load();
+		await this.buttonCommands.load();
+		await this.events.load();
 	}
 	/**
 	 * Attaches the previous loggers, loads all collections and logs in the client.

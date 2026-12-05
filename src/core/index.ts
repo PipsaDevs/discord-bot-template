@@ -1,4 +1,5 @@
-export { Client } from './Client.js';
-export { BoundedQueue } from './BoundedQueue.js';
-export { Log } from './Log.js';
-export { Registry } from './Registry.js';
+export * from './Client.js';
+export * from './BoundedQueue.js';
+export * from './Log.js';
+export * from './Registry.js';
+export * from './bases/index.js';

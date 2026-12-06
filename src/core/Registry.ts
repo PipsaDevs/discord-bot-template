@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
  * instances are of type `T`, regardless of their constructor parameters.
  * @typeParam T The instance type the class produces
  */
-type AbstractConstructor<T> = abstract new (...args: never[]) => T;
+export type AbstractConstructor<T> = abstract new (...args: never[]) => T;
 
 /**
  * Loads modules from a directory, checks that each one exports an instance of

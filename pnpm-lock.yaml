@@ -264,7 +264,7 @@ importers:
                 specifier: ^3.1.14
                 version: 3.1.14
             prettier:
-                specifier: ^3.10.0
+                specifier: ^3.10.1
                 version: 3.10.1
             tsx:
                 specifier: ^4.23.15
@@ -1416,10 +1416,10 @@ packages:
                 integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==,
             }
 
-    cross-spawn@7.0.6:
+    cross-spawn@7.1.2:
         resolution:
             {
-                integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==,
+                integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==,
             }
         engines: { node: '>= 8' }
 
@@ -2485,10 +2485,10 @@ packages:
             }
         engines: { node: 18 || 20 || >=22 }
 
-    minimatch@11.0.9:
+    minimatch@11.0.10:
         resolution:
             {
-                integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==,
+                integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==,
             }
         engines: { node: 20 || >=22 }
 
@@ -3095,10 +3095,10 @@ packages:
             }
         engines: { node: '>=0.10.0' }
 
-    ws@8.22.2:
+    ws@8.23.1:
         resolution:
             {
-                integrity: sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA==,
+                integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==,
             }
         engines: { node: '>=10.0.0' }
         peerDependencies:
@@ -3279,7 +3279,7 @@ snapshots:
             '@vladfrangu/async_event_emitter': 2.4.7
             discord-api-types: 0.38.59
             tslib: 2.9.1
-            ws: 8.22.2
+            ws: 8.23.1
         transitivePeerDependencies:
             - bufferutil
             - utf-8-validate
@@ -3375,7 +3375,7 @@ snapshots:
         dependencies:
             '@eslint/object-schema': 3.0.5
             debug: 4.4.3(supports-color@5.5.0)
-            minimatch: 11.0.9
+            minimatch: 11.0.10
         transitivePeerDependencies:
             - supports-color
 
@@ -3651,7 +3651,7 @@ snapshots:
             '@typescript-eslint/types': 8.72.2
             '@typescript-eslint/visitor-keys': 8.72.2
             debug: 4.4.3(supports-color@5.5.0)
-            minimatch: 11.0.9
+            minimatch: 11.0.10
             semver: 7.8.6
             tinyglobby: 0.2.17
             ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
@@ -3819,7 +3819,7 @@ snapshots:
 
     comma-separated-tokens@2.0.3: {}
 
-    cross-spawn@7.0.6:
+    cross-spawn@7.1.2:
         dependencies:
             path-key: 3.1.1
             shebang-command: 2.0.0
@@ -3954,7 +3954,7 @@ snapshots:
             '@humanwhocodes/retry': 0.4.3
             '@types/estree': 1.0.10
             ajv: 6.15.0
-            cross-spawn: 7.0.6
+            cross-spawn: 7.1.2
             debug: 4.4.3(supports-color@5.5.0)
             escape-string-regexp: 4.0.0
             eslint-scope: 9.1.2
@@ -3970,7 +3970,7 @@ snapshots:
             imurmurhash: 0.1.4
             is-glob: 4.0.3
             json-stable-stringify-without-jsonify: 1.0.1
-            minimatch: 11.0.9
+            minimatch: 11.0.10
             natural-compare: 1.4.0
             optionator: 0.9.4
         optionalDependencies:
@@ -4807,7 +4807,7 @@ snapshots:
         dependencies:
             brace-expansion: 5.0.13
 
-    minimatch@11.0.9:
+    minimatch@11.0.10:
         dependencies:
             '@isaacs/nonrecursive-glob-match': 1.1.0
             brace-expansion: 5.0.13
@@ -4821,7 +4821,7 @@ snapshots:
             chokidar: 3.6.0
             debug: 4.4.3(supports-color@5.5.0)
             ignore-by-default: 1.0.1
-            minimatch: 11.0.9
+            minimatch: 11.0.10
             pstree.remy: 1.1.8
             semver: 7.8.6
             simple-update-notifier: 2.0.0
@@ -5225,7 +5225,7 @@ snapshots:
 
     word-wrap@1.2.5: {}
 
-    ws@8.22.2: {}
+    ws@8.23.1: {}
 
     yaml@2.9.1: {}
 

@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
  * instances are of type `T`, regardless of their constructor parameters.
  * @typeParam T The instance type the class produces
  */
-type AbstractConstructor<T> = abstract new (...args: never[]) => T;
+export type AbstractConstructor<T> = abstract new (...args: never[]) => T;
 
 /**
  * Loads modules from a directory, checks that each one exports an instance of
@@ -46,7 +46,7 @@ export class Registry<K, V> {
 	) {}
 
 	/**
-	 * Alias for {@link Collection.get} on {@link Registry.items}.
+	 * Alias for `Collection.get` on {@link Registry.items}.
 	 * @param key The key of the item to get
 	 * @returns The item, or `undefined` if no item has that key
 	 */
@@ -55,8 +55,8 @@ export class Registry<K, V> {
 	}
 
 	/**
-	 * Scans {@link Registry.dir} recursively, imports every compiled `.js` file and
-	 * stores the export named {@link Registry.exportName} in {@link Registry.items}.
+	 * Scans the `dir` passed to the constructor recursively, imports every compiled
+	 * `.js` file and stores the export named `exportName` in {@link Registry.items}.
 	 *
 	 * @remarks
 	 * Loading is all-or-nothing: items are collected into a temporary collection
@@ -69,10 +69,9 @@ export class Registry<K, V> {
 	 * occasionally (e.g. during development). Modules imported by the loaded files
 	 * are still cached and will not be reloaded.
 	 *
-	 * @throws {@link Error}
-	 * Thrown if a file's export is missing or is not an instance of
-	 * {@link Registry.base}, or if two files produce the same key via
-	 * {@link Registry.keyOf}.
+	 * @throws `Error`
+	 * Thrown if a file's export is missing or is not an instance of `base`,
+	 * or if two files produce the same key via `keyOf`.
 	 *
 	 * @returns A promise that resolves once all items have been loaded and stored
 	 */

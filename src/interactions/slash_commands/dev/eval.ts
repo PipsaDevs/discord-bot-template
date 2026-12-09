@@ -1,16 +1,19 @@
 import {
 	AttachmentBuilder,
+	type ChatInputCommandInteraction,
 	EmbedBuilder,
 	SlashCommandBuilder,
 } from 'discord.js';
-import type { SlashCommand } from '../../../interfaces/SlashCommand.js';
-import CommandCategory from '../../../enums/CommandCategory.js';
+import { SlashCommand } from '../../../core/bases/SlashCommand.js';
+import { CommandCategory } from '../../../enums/index.js';
+import { toError, escape } from '../../../util/index.js';
+
 import { transpile } from 'typescript';
 import { inspect } from 'node:util';
-import { toError } from '../../../util/toError.js';
-import { scape } from '../../../util/scape.js';
-const hCmd: SlashCommand = {
-	data: new SlashCommandBuilder()
+import type { Client } from '../../../core/index.js';
+
+class EvalCommand extends SlashCommand {
+	data = new SlashCommandBuilder()
 		.setName('eval')
 		.setDescription('Evalua una expresión y devuelve el resultado.')
 		.addStringOption((opt) => {
@@ -45,9 +48,12 @@ const hCmd: SlashCommand = {
 				'La profundidad de la respuesta',
 			);
 			return opt;
-		}),
-	category: CommandCategory.DEV,
-	async execute(interaction, _client) {
+		});
+	category = CommandCategory.DEV;
+	async execute(
+		interaction: ChatInputCommandInteraction,
+		_client: Client,
+	): Promise<void> {
 		if (!_client.useEval) {
 			await interaction.reply(
 				'El comando no se ha habilitado en el cliente.',
@@ -97,12 +103,12 @@ const hCmd: SlashCommand = {
 		// At the same time, we'll build the embed
 		const cutFiles: AttachmentBuilder[] = [];
 		const embed = new EmbedBuilder();
-		let embeddedExpression = scape(lang, expression);
-		let embeddedOutput = scape(lang, output);
+		let embeddedExpression = escape(lang, expression);
+		let embeddedOutput = escape(lang, output);
 
 		if (embeddedExpression.length > 1024) {
 			const fname = `expression.${lang}`;
-			embeddedExpression = scape(
+			embeddedExpression = escape(
 				'',
 				`La expresión se encuentra en el archivo adjunto ${fname}`,
 			);
@@ -114,10 +120,10 @@ const hCmd: SlashCommand = {
 			value: embeddedExpression,
 		});
 		if (wasExpModified) {
-			let embeddedModified = scape('js', convertedExpression);
+			let embeddedModified = escape('js', convertedExpression);
 			if (embeddedModified.length > 1024) {
 				const fname = 'converted.js';
-				embeddedModified = scape(
+				embeddedModified = escape(
 					'',
 					`La expresión convertida se encuentra en el archivo adjunto ${fname}`,
 				);
@@ -131,7 +137,7 @@ const hCmd: SlashCommand = {
 		}
 		if (embeddedOutput.length > 1024) {
 			const fname = 'output.txt';
-			embeddedOutput = scape(
+			embeddedOutput = escape(
 				'',
 				`La salida se encuentra en el archivo adjunto ${fname}`,
 			);
@@ -155,7 +161,7 @@ const hCmd: SlashCommand = {
 			embeds: [embed],
 			files: cutFiles,
 		});
-	},
-};
+	}
+}
 
-export default hCmd;
+export const command = new EvalCommand();

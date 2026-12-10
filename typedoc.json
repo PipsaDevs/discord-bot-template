@@ -1,7 +1,13 @@
 {
 	"tsconfig": "tsconfig.json",
-	"entryPoints": ["src"],
-	"entryPointStrategy": "expand",
+	"entryPoints": [
+		"src/core/index.ts",
+		"src/enums/index.ts",
+		"src/util/index.ts",
+		"src/interfaces/index.ts"
+	],
+	"entryPointStrategy": "resolve",
+	"excludeExternals": true,
 	"readme": "README.md",
 	"plugin": ["@clean-jsdoc-theme/typedoc"],
 	"outputs": [{ "name": "clean-jsdoc-theme", "path": "docs" }],

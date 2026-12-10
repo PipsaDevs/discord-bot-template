@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { Client } from './classes/Client.js';
+import { Client } from './core/Client.js';
 import { Routes } from 'discord.js';
 import type { APIUser } from 'discord.js';
 
@@ -22,7 +22,7 @@ async function main() {
 		usr.id ||
 		Buffer.from(client.token!.split('.')[0]!, 'base64').toString('utf-8');
 	const r = await client.rest.put(Routes.applicationCommands(id), {
-		body: client.slashCommands.map((c) => c.data.toJSON()),
+		body: client.slashCommands.items.map((c) => c.data.toJSON()),
 	});
 	console.log(r);
 	process.exit(0);

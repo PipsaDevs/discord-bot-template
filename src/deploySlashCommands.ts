@@ -2,13 +2,12 @@ import 'dotenv/config';
 import { Client } from './core/Client.js';
 import { Routes } from 'discord.js';
 import type { APIUser } from 'discord.js';
+import { isTesting } from './util/index.js';
 
-const token: string | undefined =
-	process.env.TESTING === '1'
-		? process.env.DISCORD_TOKEN_TESTING
-		: process.env.DISCORD_TOKEN;
+const tokenVar = isTesting() ? 'DISCORD_TOKEN_TESTING' : 'DISCORD_TOKEN';
+const token: string | undefined = process.env[tokenVar];
 if (!token) {
-	throw new Error('Token not found in .env');
+	throw new Error(`${tokenVar} not found in .env`);
 }
 const client = new Client(50, token);
 

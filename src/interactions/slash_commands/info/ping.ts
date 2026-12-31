@@ -1,11 +1,20 @@
-import type { SlashCommand } from '../../../interfaces/SlashCommand.js';
-import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
-import { scape } from '../../../util/scape.js';
-import CommandCategory from '../../../enums/CommandCategory.js';
-const pCmd: SlashCommand = {
-	data: new SlashCommandBuilder().setName('ping').setDescription('Pong!'),
-	category: CommandCategory.INFO,
-	async execute(interaction, client) {
+import { SlashCommand } from '../../../core/bases/SlashCommand.js';
+import {
+	SlashCommandBuilder,
+	EmbedBuilder,
+	type ChatInputCommandInteraction,
+} from 'discord.js';
+import { escape } from '../../../util/index.js';
+import { CommandCategory } from '../../../enums/index.js';
+import type { Client } from '../../../core/index.js';
+
+class PingCommand extends SlashCommand {
+	data = new SlashCommandBuilder().setName('ping').setDescription('Pong!');
+	category = CommandCategory.INFO;
+	async execute(
+		interaction: ChatInputCommandInteraction,
+		client: Client,
+	): Promise<void> {
 		const sum = Date.now() - interaction.createdTimestamp;
 		let wsStr: string = client.ws.ping.toString();
 		if (client.ws.ping > 0) {
@@ -17,12 +26,12 @@ const pCmd: SlashCommand = {
 			.addFields(
 				{
 					name: 'Websocket',
-					value: scape('diff', `${wsStr} ms`),
+					value: escape('diff', `${wsStr} ms`),
 					inline: true,
 				},
 				{
 					name: 'Bot',
-					value: scape('diff', `+${sum} ms`),
+					value: escape('diff', `+${sum} ms`),
 					inline: true,
 				},
 			)
@@ -30,7 +39,6 @@ const pCmd: SlashCommand = {
 		await interaction.reply({
 			embeds: [embed],
 		});
-	},
-};
-
-export default pCmd;
+	}
+}
+export const command = new PingCommand();

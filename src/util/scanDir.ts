@@ -1,22 +1,27 @@
 import { readdir } from 'fs/promises';
+import path from 'node:path';
+
+/** Compiled `.js` files (`dist/`) or `.ts` sources run directly with tsx */
+const MODULE_FILE = /\.(?:js|ts)$/;
 
 /**
- * Function to recursively scan a specified directory
- * @param baseDir The base directory to be scanned
- * @returns An array of strings containing the path to every file scanned which ends with js or ts
+ * Recursively scans a directory for loadable modules: compiled `.js` files
+ * when running from `dist/`, or `.ts` sources when running them directly with
+ * tsx (`pnpm dev` without nodemon). Declaration files (`.d.ts`) are skipped.
+ * @param baseDir The directory to scan
+ * @returns Absolute paths of every module file found
  */
-async function scanDir(baseDir: string): Promise<string[]> {
-	const result: string[] = [];
-	const entries = await readdir(baseDir, { withFileTypes: true });
-	for (const entry of entries) {
-		const fullPath = `${baseDir}/${entry.name}`;
-		if (entry.isDirectory()) {
-			result.push(...(await scanDir(fullPath)));
-		} else if (entry.name.endsWith('.js') || entry.name.endsWith('ts')) {
-			result.push(fullPath);
-		}
-	}
-	return result;
+export async function scanDir(baseDir: string): Promise<string[]> {
+	const entries = await readdir(baseDir, {
+		recursive: true,
+		withFileTypes: true,
+	});
+	return entries
+		.filter(
+			(e) =>
+				e.isFile() &&
+				MODULE_FILE.test(e.name) &&
+				!e.name.endsWith('.d.ts'),
+		)
+		.map((e) => path.join(e.parentPath, e.name));
 }
-
-export { scanDir };

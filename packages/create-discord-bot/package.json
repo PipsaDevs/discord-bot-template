@@ -1,0 +1,49 @@
+{
+	"name": "@pipsadevs/create-discord-bot",
+	"version": "0.1.0",
+	"description": "Create a Discord bot from discord-bot-template",
+	"type": "module",
+	"bin": {
+		"create-discord-bot": "./dist/index.js"
+	},
+	"files": [
+		"dist",
+		"files",
+		"template"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"copy-template": "tsx scripts/copy-template.ts",
+		"prepack": "pnpm run build && pnpm run copy-template",
+		"clean-template": "node -e \"require('node:fs').rmSync('template',{recursive:true,force:true})\"",
+		"postpack": "pnpm run clean-template"
+	},
+	"keywords": [
+		"discord",
+		"bot",
+		"template",
+		"create"
+	],
+	"author": "PipsaDevs",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/PipsaDevs/discord-bot-template.git",
+		"directory": "packages/create-discord-bot"
+	},
+	"engines": {
+		"node": ">=22.4"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"dependencies": {
+		"@clack/prompts": "^1.9.0"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.6",
+		"tsx": "^4.23.15",
+		"typescript": "npm:@typescript/typescript6@^6.0.2"
+	}
+}

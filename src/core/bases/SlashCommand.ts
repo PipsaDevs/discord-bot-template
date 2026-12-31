@@ -5,8 +5,8 @@ import type {
 	ChatInputCommandInteraction,
 	PermissionResolvable,
 } from 'discord.js';
-import type { Client } from '../classes/Client.js';
-import type CommandCategory from '../enums/CommandCategory.js';
+import type { Client } from '../Client.js';
+import type { CommandCategory } from '../../enums/index.js';
 
 /**
  * Union type to define all possible slash commands data
@@ -17,16 +17,16 @@ export type SlashCommandData =
 	| SlashCommandSubcommandsOnlyBuilder;
 
 /**
- * The structure of a slash command
+ * Slash command class
  */
-export interface SlashCommand {
-	data: SlashCommandData;
-	category: CommandCategory;
+export abstract class SlashCommand {
+	abstract data: SlashCommandData;
+	abstract category: CommandCategory;
 	botPerms?: PermissionResolvable[];
 	userPerms?: PermissionResolvable[];
 	guildRequired?: boolean;
-	execute: (
+	abstract execute(
 		interaction: ChatInputCommandInteraction,
 		client: Client,
-	) => Promise<void>;
+	): Promise<void>;
 }

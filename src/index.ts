@@ -1,12 +1,11 @@
 import 'dotenv/config';
-import { Client } from './classes/Client.js';
+import { Client } from './core/Client.js';
+import { isTesting } from './util/index.js';
 
-const token: string | undefined =
-	process.env.TESTING === '1'
-		? process.env.DISCORD_TOKEN_TESTING
-		: process.env.DISCORD_TOKEN;
+const tokenVar = isTesting() ? 'DISCORD_TOKEN_TESTING' : 'DISCORD_TOKEN';
+const token: string | undefined = process.env[tokenVar];
 if (!token) {
-	throw new Error('Token not found in .env file');
+	throw new Error(`${tokenVar} not found in .env file`);
 }
 
 const client = new Client(10000, token);

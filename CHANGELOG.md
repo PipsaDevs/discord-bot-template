@@ -257,3 +257,43 @@ Con lo cual, la siguiente versión traerá consigo una remodelación de la base 
 
 > [!WARNING]
 > Aunque la siguiente versión sea major, se recomienda actualizar a esta si se usa esta plantilla, ya que viene con varios bug fixes y varias (posibles) vulnerabilidades arregladas
+
+## v2.0.0 - Felis navidad
+
+Entre rato y rato he podido dedicarle tiempo a este proyecto, además con la ayuda de mi gran amigo Claudio para construir el instalador, porque la verdad es que ni yo ni nadie teníamos idea de como hacerlo, pero lo importante se ha quedado hecho, que era darle una estructura mucho más tipada y que empezar con esta plantilla sea 10000x más fácil.
+
+### Features (¿Qué hay nuevo?)
+
+- El cambio de src/classes a src/core, con un árbol de carpetas.
+- Los nuevos index.ts que reexportan todo, y el abandono de los export default.
+- Una tabla que pasa cada interfaz antigua a su clase abstracta nueva en core/bases.
+- Las clases [`Registry`](src/core/Registry.ts) y [`EventRegistry`](src/core/EventRegistry.ts): comprueban que lo cargado sea del tipo correcto, la carga es todo o nada, se pueden recargar y los errores de los eventos llegan al evento error.
+- Los correspondientes cambios en la clase [`Client`](src/core/Client.ts)
+- Las clases [`base/`](src/core/base), que sirven para hacer todos los comandos y toda la paranoia
+- Todos los comandos, eventos y demás se han reescrito por completo usando las clases base
+- El paquete [`@pipsadevs/create-discord-bot`](packages/create/discord-bot), conteniendo el nuevo instalador para el bot
+- El workflow [`scaffold.yml`](.github/workflows/scaffold.yml), que comprueba que el paquete funciona
+- El workflow [`publish.yml`](.github/workflows/publish.yml), que publica el paquete del instalador a [npmjs.com](https://www.npmjs.com/)
+- Un [README](README.md) actualizado, y mucho más orientativo
+- La [licencia MIT](LICENSE)
+
+## Bug fixes
+
+- scanDir daba por buenos archivos con endsWith('ts'), sin el punto.
+- scape pasa a llamarse escape.
+- El botón del selector de roles ahora usa inCachedGuild() y avisa si falta el ID del rol.
+- Los docs ahora funcionan
+- Ahora, el comando [`/eval`](src/interactions/slash_commands/dev/eval.ts) sólamente importa el transpilador cuando lo necesite.
+- Ya no se despliegan comandos cuando no hay
+- [Prettier ahora ignora pnpm-lock](.prettierignore)
+- [Ya no hay bucles infinitos cuando se produce un error en un evento](src/core/EventRegistry.ts)
+- La carpeta `dist` ahora se elimina y se vuelve a generar con `pnpm build`
+- Se han actualizado las dependencias
+
+### What's next? / ¿Qué va a ser lo siguiente?
+
+Pues la verdad es que ni idea, porque cada vez que digo que esta es la versión definitiva nunca lo es.
+No hay planes por el momento, pero seguro que dentro de un par de meses tendremos que seguir actualizando esta plantilla.
+
+> [!CAUTION]
+> Esta versión contiene BREAKING CHANGES, si habeis usado la plantilla antes, lo mejor que podeis hacer es borrón y cuenta nueva.

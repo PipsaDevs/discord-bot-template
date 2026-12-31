@@ -1,6 +1,6 @@
 {
 	"name": "discord-bot-template",
-	"version": "1.2.0",
+	"version": "2.0.0",
 	"description": "¡Un bot de Discord listo para usar!",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -8,7 +8,8 @@
 		"start": "node dist/index.js",
 		"dev": "nodemon",
 		"prod": "pm2 start dist/index.js --name bot",
-		"build": "tsc",
+		"clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+		"build": "pnpm run clean && tsc",
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"format": "prettier --write .",
@@ -17,7 +18,9 @@
 		"fix": "pnpm format && pnpm lint:fix",
 		"typecheck": "tsc --noEmit",
 		"deploy": "node dist/deploySlashCommands.js",
-		"docs:dev": "typedoc && pnpm dlx serve docs"
+		"deploy:testing": "node dist/deploySlashCommands.js --testing",
+		"docs:dev": "typedoc && pnpm dlx serve docs",
+		"setup": "tsx packages/create-discord-bot/src/index.ts --here"
 	},
 	"repository": {
 		"type": "git",
@@ -28,41 +31,41 @@
 		"bot"
 	],
 	"author": "PipsaDevs",
-	"license": "ISC",
+	"license": "MIT",
 	"bugs": {
-		"url": "https://github.com/PipsaDevs/discord-bot-example/issues"
+		"url": "https://github.com/PipsaDevs/discord-bot-template/issues"
 	},
-	"homepage": "https://github.com/PipsaDevs/discord-bot-example#readme",
+	"homepage": "https://github.com/PipsaDevs/discord-bot-template#readme",
 	"overrides": {
 		"minimatch": "^11.0.3"
 	},
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.21.0",
+			"version": "12.28.0",
 			"onFail": "download"
 		}
 	},
-	"packageManager": "pnpm@12.21.0",
+	"packageManager": "pnpm@12.28.0",
 	"devDependencies": {
-		"@clean-jsdoc-theme/typedoc": "^5.3.0",
+		"@clean-jsdoc-theme/typedoc": "^5.5.1",
 		"@eslint/js": "^10.0.1",
-		"@types/node": "^26.6.6",
-		"@typescript/native": "npm:typescript@^7.0.2",
-		"eslint": "^10.14.0",
-		"eslint-config-prettier": "^10.1.8",
+		"@types/node": "^26.6.12",
+		"@typescript/native": "npm:typescript@^7.1.2",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-prettier": "^5.5.7",
-		"globals": "^17.14.0",
+		"globals": "^17.15.1",
 		"jiti": "^2.7.0",
-		"nodemon": "^3.1.14",
-		"prettier": "^3.10.1",
-		"tsx": "^4.23.15",
+		"nodemon": "^3.1.15",
+		"prettier": "^3.10.3",
+		"tsx": "^4.23.18",
 		"typedoc": "^0.28.20",
-		"typescript": "npm:@typescript/typescript6@^6.0.2",
-		"typescript-eslint": "^8.72.2"
+		"typescript-eslint": "^8.79.0"
 	},
 	"dependencies": {
-		"discord.js": "^14.28.1",
-		"dotenv": "^18.0.10"
+		"discord.js": "^14.29.0",
+		"dotenv": "^18.0.10",
+		"typescript": "npm:@typescript/typescript6@^6.0.2"
 	}
 }

@@ -1,7 +1,0 @@
-{
-	"extends": "./tsconfig.json",
-	"files": ["eslint.config.mts"],
-	"compilerOptions": {
-		"noEmit": true
-	}
-}

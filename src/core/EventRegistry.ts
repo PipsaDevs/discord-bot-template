@@ -1,4 +1,4 @@
-import type { ClientEvents } from 'discord.js';
+import { Events, type ClientEvents } from 'discord.js';
 import { Registry } from './Registry.js';
 import type { Client } from './Client.js';
 import { Event } from './bases/Event.js';
@@ -43,6 +43,7 @@ export class EventRegistry extends Registry<keyof ClientEvents, Event> {
 	/**
 	 * Attaches a listener that calls the event's `execute` with the event's arguments
 	 * and the client, sending any error to the client's `error` event.
+	 * An `error` event's own errors are only printed, or it would call itself forever.
 	 * @param event The event to attach a listener for
 	 */
 	private attach<E extends keyof ClientEvents>(event: Event<E>): void {
@@ -50,7 +51,14 @@ export class EventRegistry extends Registry<keyof ClientEvents, Event> {
 			try {
 				await event.execute(...args, this.client);
 			} catch (err) {
-				this.client.emit('error', toError(err));
+				if (event.name === Events.Error) {
+					console.error(
+						'[ERROR] => An "error" event handler failed:',
+						err,
+					);
+				} else {
+					this.client.emit('error', toError(err));
+				}
 			}
 		};
 		this.listeners.set(event, listener as Listener);

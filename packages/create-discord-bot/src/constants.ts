@@ -8,6 +8,7 @@ export const REPO_ONLY_PATHS = [
 	'packages',
 	'install.sh',
 	'CHANGELOG.md',
+	'LICENSE',
 	'README.md',
 	'pnpm-lock.yaml',
 	'.github/workflows/scaffold.yml',

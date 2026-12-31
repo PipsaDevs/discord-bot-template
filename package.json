@@ -31,7 +31,7 @@
 		"bot"
 	],
 	"author": "PipsaDevs",
-	"license": "ISC",
+	"license": "MIT",
 	"bugs": {
 		"url": "https://github.com/PipsaDevs/discord-bot-template/issues"
 	},

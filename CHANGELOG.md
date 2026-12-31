@@ -263,10 +263,11 @@ Con lo cual, la siguiente versión traerá consigo una remodelación de la base 
 Entre rato y rato he podido dedicarle tiempo a este proyecto, además con la ayuda de mi gran amigo Claudio para construir el instalador, porque la verdad es que ni yo ni nadie teníamos idea de como hacerlo, pero lo importante se ha quedado hecho, que era darle una estructura mucho más tipada y que empezar con esta plantilla sea 10000x más fácil.
 
 ### Features (¿Qué hay nuevo?)
+
 - El cambio de src/classes a src/core, con un árbol de carpetas.
 - Los nuevos index.ts que reexportan todo, y el abandono de los export default.
 - Una tabla que pasa cada interfaz antigua a su clase abstracta nueva en core/bases.
--  Las clases [`Registry`](src/core/Registry.ts) y [`EventRegistry`](src/core/EventRegistry.ts): comprueban que lo cargado sea del tipo correcto, la carga es todo o nada, se pueden recargar y los errores de los eventos llegan al evento error.
+- Las clases [`Registry`](src/core/Registry.ts) y [`EventRegistry`](src/core/EventRegistry.ts): comprueban que lo cargado sea del tipo correcto, la carga es todo o nada, se pueden recargar y los errores de los eventos llegan al evento error.
 - Los correspondientes cambios en la clase [`Client`](src/core/Client.ts)
 - Las clases [`base/`](src/core/base), que sirven para hacer todos los comandos y toda la paranoia
 - Todos los comandos, eventos y demás se han reescrito por completo usando las clases base
@@ -276,8 +277,8 @@ Entre rato y rato he podido dedicarle tiempo a este proyecto, además con la ayu
 - Un [README](README.md) actualizado, y mucho más orientativo
 - La [licencia MIT](LICENSE)
 
-
 ## Bug fixes
+
 - scanDir daba por buenos archivos con endsWith('ts'), sin el punto.
 - scape pasa a llamarse escape.
 - El botón del selector de roles ahora usa inCachedGuild() y avisa si falta el ID del rol.

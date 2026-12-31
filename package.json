@@ -18,8 +18,7 @@
 		"typecheck": "tsc --noEmit",
 		"deploy": "node dist/deploySlashCommands.js",
 		"deploy:testing": "node dist/deploySlashCommands.js --testing",
-		"docs:dev": "typedoc && pnpm dlx serve docs",
-		"installer": "pnpm run dist/installer.js"
+		"docs:dev": "typedoc && pnpm dlx serve docs"
 	},
 	"repository": {
 		"type": "git",
@@ -47,7 +46,6 @@
 	},
 	"packageManager": "pnpm@12.28.0",
 	"devDependencies": {
-		"@clack/prompts": "^1.9.0",
 		"@clean-jsdoc-theme/typedoc": "^5.3.0",
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^26.6.6",

@@ -33,9 +33,9 @@
 	"author": "PipsaDevs",
 	"license": "ISC",
 	"bugs": {
-		"url": "https://github.com/PipsaDevs/discord-bot-example/issues"
+		"url": "https://github.com/PipsaDevs/discord-bot-template/issues"
 	},
-	"homepage": "https://github.com/PipsaDevs/discord-bot-example#readme",
+	"homepage": "https://github.com/PipsaDevs/discord-bot-template#readme",
 	"overrides": {
 		"minimatch": "^11.0.3"
 	},

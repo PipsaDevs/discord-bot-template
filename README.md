@@ -231,9 +231,8 @@ miembros), actívalos también en la página **Bot** del portal.
 ## Comandos para desarrolladores
 
 `/reiniciar-bot`, `/eval` y los demás comandos de la categoría `DEV` solo
-funcionan para el dueño de la aplicación. Si es de un equipo, también para sus
-administradores y desarrolladores. Para añadir a más gente, pon sus IDs en
-`src/index.ts`:
+funcionan para el dueño de la aplicación. Si es de un equipo, también para todos
+sus miembros. Para añadir a más gente, pon sus IDs en `src/index.ts`:
 
 ```ts
 const client = new Client(10000, token, ['123456789012345678']);

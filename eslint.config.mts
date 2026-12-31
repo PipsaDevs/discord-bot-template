@@ -18,7 +18,9 @@ const config: ConfigArray = [
 				...globals.node,
 			},
 			parserOptions: {
-				project: ['./tsconfig.json', './tsconfig.node.json'],
+				projectService: {
+					allowDefaultProject: ['eslint.config.mts'],
+				},
 				tsconfigRootDir: import.meta.dirname,
 			},
 		},

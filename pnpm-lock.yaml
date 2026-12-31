@@ -242,6 +242,9 @@ importers:
             dotenv:
                 specifier: ^18.0.10
                 version: 18.0.10
+            typescript:
+                specifier: npm:@typescript/typescript6@^6.0.2
+                version: '@typescript/typescript6@6.0.2'
         devDependencies:
             '@clack/prompts':
                 specifier: ^1.9.0
@@ -285,9 +288,6 @@ importers:
             typedoc:
                 specifier: ^0.28.20
                 version: 0.28.20(@typescript/typescript6@6.0.2)
-            typescript:
-                specifier: npm:@typescript/typescript6@^6.0.2
-                version: '@typescript/typescript6@6.0.2'
             typescript-eslint:
                 specifier: ^8.72.2
                 version: 8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@5.5.0))(supports-color@5.5.0)(typescript@7.0.2)

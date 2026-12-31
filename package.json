@@ -18,7 +18,8 @@
 		"typecheck": "tsc --noEmit",
 		"deploy": "node dist/deploySlashCommands.js",
 		"deploy:testing": "node dist/deploySlashCommands.js --testing",
-		"docs:dev": "typedoc && pnpm dlx serve docs"
+		"docs:dev": "typedoc && pnpm dlx serve docs",
+		"setup": "tsx packages/create-discord-bot/src/index.ts --here"
 	},
 	"repository": {
 		"type": "git",

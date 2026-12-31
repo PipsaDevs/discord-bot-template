@@ -14,7 +14,7 @@ export class EventRegistry extends Registry<keyof ClientEvents, Event> {
 	private readonly listeners = new Map<Event, Listener>();
 
 	/**
-	 * Creates an empty event registry. Call {@link EventRegistry.load} to fill it.
+	 * Creates an empty event registry. Call {@link EventRegistry | `EventRegistry.load`} to fill it.
 	 * @param dir Directory to scan recursively for compiled `.js` files
 	 * @param client The client to attach listeners to
 	 */
@@ -26,7 +26,7 @@ export class EventRegistry extends Registry<keyof ClientEvents, Event> {
 	}
 
 	/**
-	 * Loads the events like {@link Registry.load}, then replaces the attached listeners.
+	 * Loads the events like {@link Registry | `Registry.load`}, then replaces the attached listeners.
 	 * If loading fails, the previous listeners stay attached.
 	 */
 	override async load(): Promise<void> {

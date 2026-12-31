@@ -32,7 +32,7 @@ export type AbstractConstructor<T> = abstract new (...args: never[]) => T;
 export class Registry<K, V> {
 	readonly items = new Collection<K, V>();
 	/**
-	 * Creates an empty registry. Call {@link Registry.load} to fill it.
+	 * Creates an empty registry. Call {@link Registry | `Registry.load`} to fill it.
 	 * @param dir Directory to scan recursively for compiled `.js` files
 	 * @param base Class every loaded export must be an instance of
 	 * @param keyOf Function that returns the key an item is stored under
@@ -46,7 +46,7 @@ export class Registry<K, V> {
 	) {}
 
 	/**
-	 * Alias for `Collection.get` on {@link Registry.items}.
+	 * Alias for `Collection.get` on {@link Registry | `Registry.items`}.
 	 * @param key The key of the item to get
 	 * @returns The item, or `undefined` if no item has that key
 	 */
@@ -56,11 +56,11 @@ export class Registry<K, V> {
 
 	/**
 	 * Scans the `dir` passed to the constructor recursively, imports every compiled
-	 * `.js` file and stores the export named `exportName` in {@link Registry.items}.
+	 * `.js` file and stores the export named `exportName` in {@link Registry | `Registry.items`}.
 	 *
 	 * @remarks
 	 * Loading is all-or-nothing: items are collected into a temporary collection
-	 * and only replace {@link Registry.items} once every file has passed validation.
+	 * and only replace {@link Registry | `Registry.items`} once every file has passed validation.
 	 * If any file fails, the previously loaded items are kept unchanged.
 	 *
 	 * Each import appends a timestamp query to the module URL to bypass Node's ESM

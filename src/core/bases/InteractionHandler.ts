@@ -8,7 +8,7 @@ export abstract class InteractionHandler {
 	/** The interaction type this handler receives */
 	abstract readonly interactionType: InteractionType;
 	/**
-	 * Runs for every interaction of {@link InteractionHandler.interactionType}.
+	 * Runs for every interaction of {@link InteractionHandler | `InteractionHandler.interactionType`}.
 	 * Several interaction kinds share one type (e.g. slash and context menu commands),
 	 * so implementations must narrow `interaction` before using it.
 	 */

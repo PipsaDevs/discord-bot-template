@@ -17,6 +17,18 @@ const client = new Client(50, token);
  */
 async function main() {
 	await client.loadAll();
+	// Discord replaces the bot's whole command list with what we send, so an
+	// empty list (e.g. commands not found because the wrong files were loaded)
+	// would delete every registered command.
+	if (
+		client.slashCommands.items.size === 0 &&
+		!process.argv.includes('--allow-empty')
+	) {
+		console.error(
+			'No slash commands were loaded, so nothing was deployed: an empty list would delete every command registered for this bot. Pass --allow-empty if that is really what you want.',
+		);
+		process.exit(1);
+	}
 	const usr = (await client.rest.get(Routes.user('@me'))) as APIUser;
 	const id =
 		usr.id ||

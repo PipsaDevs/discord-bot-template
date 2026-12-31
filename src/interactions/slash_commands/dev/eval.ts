@@ -8,7 +8,6 @@ import { SlashCommand } from '../../../core/bases/SlashCommand.js';
 import { CommandCategory } from '../../../enums/index.js';
 import { toError, escape } from '../../../util/index.js';
 
-import { transpile } from 'typescript';
 import { inspect } from 'node:util';
 import type { Client } from '../../../core/index.js';
 
@@ -87,6 +86,7 @@ class EvalCommand extends SlashCommand {
 		// Now, we begin to evaluate the expression
 		try {
 			if (isTs) {
+				const { transpile } = await import('typescript');
 				convertedExpression = transpile(convertedExpression);
 			}
 			const evalued = asynceval
